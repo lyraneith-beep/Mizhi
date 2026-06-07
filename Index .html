@@ -1,0 +1,538 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>For Mariah - The Ultimate Scrapbook</title>  
+<!-- Google Fonts for that premium aesthetic look -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>  
+body {  
+    margin: 0;  
+    font-family: 'Poppins', sans-serif;  
+    overflow: hidden;  
+    user-select: none;
+    transition: background 1s ease-in-out;
+    height: 100vh;
+}  
+
+/* --- THEME VARIATIONS INJECTED BY JAVASCRIPT --- */
+.theme-fairy { 
+    background: linear-gradient(135deg, #fcefe9 0%, #e3f2fd 100%); 
+}
+.theme-retro { 
+    background: linear-gradient(135deg, #f7d6d6 0%, #f3e9dc 100%); 
+}
+.theme-sisters { 
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); 
+}
+.theme-bakery { 
+    background: linear-gradient(135deg, #eddfcf 0%, #d4bda7 100%); 
+}
+.theme-night { 
+    background: linear-gradient(135deg, #1a1c2e 0%, #394168 100%); 
+}
+.theme-birthday { 
+    background: linear-gradient(135deg, #ffe5ec 0%, #ffc3a0 100%); 
+}
+.theme-eternal { 
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); 
+}
+
+/* Background Sparkle Elements Container */
+#bg-decorations {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.page {  
+    display: none;  
+    height: 100vh;  
+    padding: 20px;  
+    box-sizing: border-box;  
+    justify-content: center;  
+    align-items: center;  
+    overflow-y: auto;  
+    position: relative;  
+    z-index: 2;
+}  
+
+.active { display: flex; }  
+
+/* Scrapbook Card styling */
+.card {  
+    max-width: 480px;  
+    width: 100%;  
+    background: rgba(255, 253, 249, 0.96);  
+    padding: 40px 30px;  
+    border-radius: 30px;  
+    border: 3px double #e8baa8;  
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);  
+    position: relative;  
+    animation: scrapbookOpen 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;  
+    text-align: center;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+}  
+
+/* Dark theme card overrides for the Night Sky theme */
+.theme-night .card {
+    background: rgba(30, 33, 56, 0.96);
+    border-color: #6b7cb3;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+.theme-night h2 { color: #cbd5e1; }
+.theme-night p { color: #94a3b8; }
+.theme-night .btn-label { color: #94a3b8; }
+.theme-night .card::before { background: rgba(107, 124, 179, 0.4); }
+
+/* Cute tape effect at the top of cards */
+.card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+    width: 120px;
+    height: 30px;
+    background: rgba(232, 186, 168, 0.5);
+    backdrop-filter: blur(2px);
+    border-left: 2px dashed rgba(255,255,255,0.5);
+    border-right: 2px dashed rgba(255,255,255,0.5);
+}
+
+h1, h2 {  
+    font-family: 'Playfair Display', serif;
+    color: #7a2626; 
+    margin-top: 10px;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.5px;
+}  
+
+p { 
+    line-height: 1.8; 
+    color: #4a332d; 
+    font-size: 16px;
+    text-align: left;
+    margin-bottom: 20px;
+}  
+
+/* Highlighted Special text */
+.highlight {
+    background: linear-gradient(120deg, rgba(232, 186, 168, 0.4) 0%, rgba(232, 186, 168, 0.1) 100%);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+/* Polaroid Scrapbook Element */
+.polaroid {
+    background: white;
+    padding: 12px 12px 25px 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transform: rotate(-2deg);
+    margin: 25px auto;
+    width: 75%;
+    border: 1px solid #eee;
+}
+.polaroid-content {
+    background: #fdfaf6;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    border-radius: 4px;
+}
+.polaroid-caption {
+    font-family: 'Caveat', handwriting;
+    font-size: 22px;
+    color: #6b4f46;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* --- INTERACTIVE GIFT BUTTONS --- */
+.gift-btn-container {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.gift-button {  
+    background: none;
+    border: none;
+    font-size: 55px;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.2s ease;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    display: inline-block;
+}  
+
+.gift-button:hover, .gift-button:active {
+    animation: boxWiggle 0.6s ease infinite;
+}
+
+.btn-label {
+    font-size: 11px;
+    color: #a67c7c;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+/* Dynamic Burst Particle effect */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    animation: particleFade 1s ease-out forwards;
+}
+
+/* Floating background particles style */
+.floating-emoji {  
+    position: fixed;  
+    pointer-events: none;  
+    animation: floatUp 10s linear infinite;  
+    opacity: 0.4;  
+    font-size: 24px;
+    z-index: 1;
+}  
+
+@keyframes floatUp {  
+    from { transform: translateY(105vh) rotate(0deg); }  
+    to { transform: translateY(-15vh) rotate(360deg); }  
+}  
+
+@keyframes scrapbookOpen {  
+    from { opacity: 0; transform: translateY(40px) rotate(1deg) scale(0.95); }  
+    to { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }  
+}  
+
+@keyframes boxWiggle {
+    0% { transform: rotate(0deg) scale(1.15); }
+    25% { transform: rotate(-10deg) scale(1.15); }
+    75% { transform: rotate(10deg) scale(1.15); }
+    100% { transform: rotate(0deg) scale(1.15); }
+}
+
+@keyframes particleFade {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--mx), var(--my)) scale(0.5); opacity: 0; }
+}
+
+.final { 
+    border: 3px solid #b39ddb !important;
+    box-shadow: 0 25px 55px rgba(103, 58, 183, 0.2) !important; 
+}  
+</style>  
+</head>  
+<body class="theme-fairy">  
+
+<!-- Dynamic Background Spawner Canvas -->
+<div id="bg-decorations"></div>
+
+<!-- PAGE 0: INTRO (Fairy Theme) -->
+<div id="p0" class="page active" data-theme="theme-fairy"><div class="card">  
+<h2>🧚‍♀️ Before You Start Reading...</h2>  
+<p>Mariah, 👋✨</p>
+<p>This isn't the first webpage I've ever made. 💻 I've made webpages before for school projects and other small things, but this one was entirely different. 🩹💖</p>
+<p>This one took me <b>two whole days</b>, a crazy amount of research, a lot of tutorials, and more confusion than I'd like to admit! 🤯🔍</p>
+<p>The funny thing is that the final result looks so simple when you open it. But trust me, the code behind it nearly fried my brain. 🍳🧠🧠</p>
+<p>I wanted to make this birthday unforgettable. Since you're there and I'm here, I wanted to create a secret, cozy space made especially for you. 🗺️✈️</p>
+<p>Every single page in this website was written with endless love. 💌📖</p>
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(0, 1)">🎁</button>
+    <span class="btn-label">Tap to Open</span>
+</div>
+</div></div>
+
+<!-- PAGE 1 (Fairy Theme) -->
+<div id="p1" class="page" data-theme="theme-fairy"><div class="card">  
+<h1>🌸 For the girl who became my favorite person</h1>  
+<div class="polaroid">
+    <div class="polaroid-content">🧚‍♀️✨</div>
+    <div class="polaroid-caption">A Whimsical Journey</div>
+</div>
+<p>Mariah, this isn't just a basic digital birthday card. 🎉 It's a living scrapbook of our memories, my deep gratitude, and everything I've always wanted to tell you. ✨🌸</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(1, 2)">🎁</button>
+    <span class="btn-label">Open Gift</span>
+</div>
+</div></div>  
+
+<!-- PAGE 2 (Childhood / Retro Theme) -->
+<div id="p2" class="page" data-theme="theme-retro"><div class="card">  
+<h2>🧒 Before We Became Friends</h2>  
+<p>When we were kids, we weren't close at all! 👧🏻👧🏾 You used to team up with my brother and other cousins. We fought. You annoyed me so much! 😣💥</p> 
+<p>Sometimes I honestly felt like everyone was against me. If someone had told me back then that one day you would become my <span class="highlight">absolute favorite person</span>, I would never, ever have believed them! 🙅🏽‍♀️😂</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(2, 3)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 3 (Childhood / Retro Theme) -->
+<div id="p3" class="page" data-theme="theme-retro"><div class="card">  
+<h2>✨ Then Everything Changed</h2>  
+<p>But then, when you came back from Kuwait ✈️🇰🇼 and we both grew a little older, something shifted beautifully. </p>
+<p>We started talking. We started genuinely understanding each other. 💬💫 Somewhere along the way, without even realizing it, you became the exact person I tell everything to. 🪵🗣️</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(3, 4)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 4 (Soul Sisters Theme) -->
+<div id="p4" class="page" data-theme="theme-sisters"><div class="card">  
+<h2>👭 Soul Sisters</h2>  
+<div class="polaroid" style="transform: rotate(3deg);">
+    <div class="polaroid-content">🔗❤️</div>
+    <div class="polaroid-caption">An Unbreakable Bond</div>
+</div>
+<p>You once called us <span class="highlight">"soul sisters."</span> 🫂 I don't think you truly know how much that deeply meant to me. </p>
+<p>Finding a true best friend is rare. 💎 Finding one in your own family is almost impossible. Somehow, I got both. 🥺🏡</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(4, 5)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 5 (Soul Sisters Theme) -->
+<div id="p5" class="page" data-theme="theme-sisters"><div class="card">  
+<h2>💌 The Person In My Prayers</h2>  
+<p>You are easily one of the most vital, important people in my life. 🤍 You are someone who constantly appears in my quiet prayers. 🗺️🤲🏽 </p>
+<p>Whenever I ask God to watch over and protect the people I love most, <span class="highlight">you are always right there at the top.</span> I am so endlessly grateful to have you. 🫂✨</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(5, 6)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 6 (Soul Sisters Theme) -->
+<div id="p6" class="page" data-theme="theme-sisters"><div class="card">  
+<h2>💌 My Comfort Place</h2>  
+<p>You are my ultimate comfort place, my safe haven, and my favorite human. ☕🍂 You're the one person I can be entirely weird with, happy with, sad with, completely hyper with, and never feel an ounce of judgment. 🤡 negative energy = zero!</p>
+<p>You accept me exactly as I am, and I accept you completely as you are. 🫀🫂</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(6, 7)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 7 (Cozy Midnight Bakery Theme) -->
+<div id="p7" class="page" data-theme="theme-bakery"><div class="card">  
+<h2>🍪 The First Birthday Surprise</h2>  
+<p>Do you remember the very first birthday surprise I ever put together for you? 🥺🎂 It was actually the first surprise I had ever planned for anyone in my life! </p>
+<p>I secretly gathered random cookies and chocolates 🍪🍫 and desperately tried to mold them into a cake. I hid it away in the back of the fridge and stayed up counting the minutes to midnight... ⏰🤫</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(7, 8)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 8 (Cozy Midnight Bakery Theme) -->
+<div id="p8" class="page" data-theme="theme-bakery"><div class="card">  
+<h2>🎂 Midnight</h2>  
+<p>I was an absolute nervous wreck the whole day! 😰 I kept overthinking if you would even like it. </p>
+<p>But at midnight, I brought it out, we sang Happy Birthday, you cut your little cookie cake, and you lit up with the biggest smile. ✨🥹 The next day you told me it was one of the best surprises you'd ever gotten. I stored that away in my heart forever. 🗃️❤️</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(8, 9)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 9 (Cozy Midnight Bakery Theme) -->
+<div id="p9" class="page" data-theme="theme-bakery"><div class="card">  
+<h2>💜 What It Meant To Me</h2>  
+<div class="polaroid" style="transform: rotate(-1deg);">
+    <div class="polaroid-content">🍪🎂</div>
+    <div class="polaroid-caption">Where it all began...</div>
+</div>
+<p>That messy little cookie-and-chocolate cake became one of my happiest memories. 🍫✨ It made me realize how much joy I find in making the people I love feel special. Ever since that night, I've wanted to make every single one of your birthdays completely unforgettable. 🗓️👑</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(9, 10)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 10 (Night Sky Theme) -->
+<div id="p10" class="page" data-theme="theme-night"><div class="card">  
+<h2>🌙 A Small Confession</h2>  
+<p>Lately, after the placement, you seem a little distant... and I'm not gonna lie, I really, really miss the way we used to talk. 🥺💔 </p>
+<p>I know life gets overwhelming. I know you're studying your heart out and building your future 📚👩🏽‍⚕️. But I miss our endless, effortless conversations. 💬🌙</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(10, 11)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 11 (Night Sky Theme) -->
+<div id="p11" class="page" data-theme="theme-night"><div class="card">  
+<h2>📞 Call Me Sometimes</h2>  
+<p>If you ever have even just a tiny free moment, please call me. 📱💕 Talking to you never, ever feels tiring. </p>
+<p>I can do house chores, run errands, work, and still talk to you for hours without ever getting drained. Talking to you simply feels like home. 🏡🍂</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(11, 12)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 12 (Birthday Sparkle Theme) -->
+<div id="p12" class="page" data-theme="theme-birthday"><div class="card">  
+<h2>❤️ 17 Things I Love About You</h2>  
+<p style="text-align: center; font-style: italic; font-family: 'Playfair Display', serif; font-size: 17px; line-height: 2; color: #7a2626;">
+✨ Your kindness, 🌸 smile, 🕊️ honesty, 🤝 loyalty, ❤️ heart, 🥹 laugh, 🧘🏽‍♀️ patience, 🧠 intelligence, 💪🏽 strength, 🛡️ support, ☕ comfort, ☀️ positivity, 🎨 creativity, 👋🏽 caring nature, 🫶🏽 acceptance, 🗺️ our memories, and simply being <b>Mariah</b>.
+</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(12, 13)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 13 (Birthday Sparkle Theme) -->
+<div id="p13" class="page" data-theme="theme-birthday"><div class="card">  
+<h2>🌍 Distance Means Nothing</h2>  
+<p>Soon you're moving all the way to Dubai! ✈️🇦🇪 I am incredibly excited for your new adventure, but my goodness, I am going to miss you so much. 😭💔 </p>
+<p>Different time zones, different routines, but the <span class="highlight">exact same unbreakable friendship</span>. Distance can change where we sleep, but it will never touch what we are. 🗺️🔐</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(13, 14)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 14 (Birthday Sparkle Theme) -->
+<div id="p14" class="page" data-theme="theme-birthday"><div class="card">  
+<h2>🎂 Happy 17th Birthday Mariah</h2>  
+<div class="polaroid" style="transform: rotate(2deg); width: 60%;">
+    <div class="polaroid-content">👑✨</div>
+    <div class="polaroid-caption">June 8 🎈</div>
+</div>
+<p>May every single one of your hidden wishes come completely true. 🙏🏽✨ May God cover you in blessings. Stay healthy. Stay brilliantly happy. Stay positive. Stay exactly the magical, wonderful human you are. 🦄🧁🌸</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(14, 15)">🎁</button>
+    <span class="btn-label">Next page</span>
+</div>
+</div></div>  
+
+<!-- PAGE 15 (Birthday Sparkle Theme) -->
+<div id="p15" class="page" data-theme="theme-birthday"><div class="card">  
+<h2>🎁 One More Thing</h2>  
+<p>I have no idea what I'm going to pull off for your next birthday, but I promise I'll find a way to make it even crazier than this web card! 🪂🤣 </p>
+<p>I will always try to surprise you. Because seeing you smile is genuinely one of my absolute favorite things in the universe. 🪐✨🌍</p>  
+<div class="gift-btn-container">
+    <button class="gift-button" onclick="go(15, 16)">🎁</button>
+    <span class="btn-label">One Last Thing...</span>
+</div>
+</div></div>  
+
+<!-- PAGE 16 (Eternal Friendship Purple Theme) -->
+<div id="p16" class="page" data-theme="theme-eternal"><div class="card final">  
+<h2>💜 One Last Thing</h2>  
+<p>If I had to choose my cousin all over again in the next life, I'd choose you. Every single time without a doubt. ♾️🫀</p>  
+<p>Years ago, you wrote a beautiful story about me. 📝🎒</p>  
+<p>Today, I wanted to build and write a beautiful one about you. 💻✨</p>  
+<p style="text-align: right; font-family: 'Caveat', handwriting; font-size: 28px; margin-top: 30px; color: #512da8;"><b>Love,<br>Christina 💜</b></p>  
+</div></div>  
+
+<script>  
+// Dynamic theme definitions mapping pages to specific particle sets
+const themeEmojiPacks = {
+    'theme-fairy': ['🧚‍♀️', '✨', '🌸', '🍃', '🦋'],
+    'theme-retro': ['🧒', '💥', '🎈', '⚡', '🧸'],
+    'theme-sisters': ['💖', '💜', '🔗', '🫂', '✨'],
+    'theme-bakery': ['🍪', '🍫', '🎂', '🍩', '🌟'],
+    'theme-night': ['🌙', '⭐', '☁️', '📞', '✨'],
+    'theme-birthday': ['🎉', '🎂', '🎈', '👑', '🥳'],
+    'theme-eternal': ['💜', '♾️', '🫀', '🤝', '✨']
+};
+
+function updateBackgroundFloatingElements(themeName) {
+    const container = document.getElementById('bg-decorations');
+    container.innerHTML = ''; // Wipe old elements
+    const emojis = themeEmojiPacks[themeName] || ['✨'];
+    
+    // Spawn a fresh layer of 5 moving items matching the vibe
+    for (let i = 0; i < 5; i++) {
+        const item = document.createElement('div');
+        item.classList.add('floating-emoji');
+        item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        item.style.left = (i * 20 + Math.random() * 10) + '%';
+        item.style.animationDelay = (Math.random() * 5) + 's';
+        item.style.animationDuration = (8 + Math.random() * 6) + 's';
+        container.appendChild(item);
+    }
+}
+
+function go(currentPage, nextPage){  
+    const currentCard = document.getElementById('p' + currentPage);
+    const button = currentCard.querySelector('.gift-button');
+    const targetPage = document.getElementById('p' + nextPage);
+    const newTheme = targetPage.getAttribute('data-theme');
+    
+    // Switch emoji locally to show the opening visual
+    if(currentPage === 0 || currentPage === 1) {
+        button.innerHTML = "🎉";
+    } else {
+        button.innerHTML = "📖";
+    }
+    
+    // Run magical explosion effect
+    createExplosion(button, newTheme);
+    
+    // Smooth transition delay so user notices the open click before background shift
+    setTimeout(() => {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));  
+        targetPage.classList.add('active');  
+        
+        // Swap background body classes smoothly
+        document.body.className = newTheme;
+        updateBackgroundFloatingElements(newTheme);
+        
+        window.scrollTo(0, 0);  
+    }, 450);
+}  
+
+function createExplosion(element, themeName) {
+    const rect = element.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const particles = themeEmojiPacks[themeName] || ['✨', '💖'];
+
+    for (let i = 0; i < 15; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        p.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+        
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 100 + 50;
+        const mx = Math.cos(angle) * velocity;
+        const my = Math.sin(angle) * velocity;
+        
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.setProperty('--mx', mx + 'px');
+        p.style.setProperty('--my', my + 'px');
+        p.style.fontSize = Math.random() * 15 + 18 + 'px';
+        
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1000);
+    }
+}
+
+// Initial setup on startup load
+window.addEventListener('DOMContentLoaded', () => {
+    updateBackgroundFloatingElements('theme-fairy');
+});
+</script>  
+</body>  
+</html>
